@@ -160,7 +160,8 @@ export const renderInterframeSprites = (ctx, spritesA, spritesB, t) => {
       let deltaRot = spriteB.rot - spriteA.rot
       if (deltaRot > 180) deltaRot -= 360
       if (deltaRot < -180) deltaRot += 360
-      const interpRot = spriteA.rot + t * (deltaRot)
+      // const interpRot = spriteA.rot + t * (deltaRot)
+      const interpRot = t * (deltaRot)
 
       console.log(`Interpolated sprite at pos (${interpPos.x}, ${interpPos.y}) with size ${interpSize} and rotation ${interpRot}`)
 
@@ -187,11 +188,13 @@ export const renderInterframeSprites = (ctx, spritesA, spritesB, t) => {
 export const playAnimation = (ctx, state, frameCount) => {
   if (state.numScenes === 0) return
 
+  console.log(state.scenes)
+
   // Iterate through the scenes to find the active scene at this frame
   for (const scene of state.scenes) {
-    if (scene.startTimestamp <= frameCount && frameCount < scene.currTimestamp) {
-      console.log(`Playing scene ${scene.id} at frame ${frameCount}`)
-      
+    // console.log(`Playing scene ${scene.id} at frame ${frameCount}`)
+
+    if (scene.startTimestamp <= frameCount && frameCount < scene.currTimestamp) {  
       // Active scene found, render it 
       ctx.putImageData(scene.background, 0, 0)
 
@@ -212,7 +215,7 @@ export const playAnimation = (ctx, state, frameCount) => {
       }
       // If current frame count is at last kf, render directly
       if (frameCount === scene.keyframes[scene.numKeyframes - 1].timestamp) {
-        renderSpritesonBg(ctx, scene.keyframes[scene.numKeyframes - 1].sprites)
+        renderKeyframeSprites(ctx, scene.keyframes[scene.numKeyframes - 1].sprites)
       }
 
       break

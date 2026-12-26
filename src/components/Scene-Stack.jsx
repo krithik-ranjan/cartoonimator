@@ -65,9 +65,9 @@ function SceneStack({ activeScene, setActiveScene, setPageState }) {
         <SceneCard key={scene.id} sceneIndex={idx} activeSceneIdx={activeScene} setActiveSceneIdx={setActiveScene} setPageState={setPageState} />
       ))}
 
-      {/* <button className='add-scene-btn bottom-btn' onClick={addScene} disabled={!state.animationValid} >
+      <button className='add-scene-btn bottom-btn' onClick={addScene} disabled={!state.animationValid} >
         <img src={addSceneBtn} alt='add scene button' className='add-scene-btn' />      
-      </button> */}
+      </button>
       <div className='bottombar'>
         <button className='help-btn bottom-btn'>
           <img src={helpBtn} alt='Help Button' className='help-btn-img btn-img'></img>

@@ -92,7 +92,7 @@ function SceneCard({ sceneIndex, activeSceneIdx, setActiveSceneIdx, setPageState
       <span className='scene-title'>Scene #{sceneIndex + 1}</span>
 
       {state.scenes[sceneIndex].id === 's0' && state.scenes[sceneIndex].background == null && !expanded &&
-        <span className='scene-instr'>Create your first scene!</span>}
+        <span className='scene-instr'>Tap the right arrow to start capturing this scene.</span>}
 
       {expanded && sceneBg == null && 
         <img src={captureBgBtn} className='capture-bg-btn btn-img' alt='capture background' onClick={captureSceneBg}/>

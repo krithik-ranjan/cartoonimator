@@ -7,7 +7,7 @@ export const initialState = {
       numKeyframes: 0,
       activeKfIdx: -1,
       startTimestamp: 0,
-      currTimestamp: -1,
+      currTimestamp: 0,
       keyframes: [],
     },
   ],

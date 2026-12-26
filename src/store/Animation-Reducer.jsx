@@ -22,22 +22,23 @@ export const animationReducer = (state, action) => {
 
     case 'ADD_SCENE':
       updatedScenes = [...state.scenes]
-
-      let lastTime = updatedScenes[updatedScenes.length - 1].currTimestamp
+      let lastNumScenes = updatedScenes.length
+      let lastTime = updatedScenes[lastNumScenes - 1].currTimestamp
 
       updatedScenes.push({
-        id: `s${updatedScenes.length}`,
-        keyframes: [],
+        id: `s${lastNumScenes}`,
+        background: null,
         numKeyframes: 0,
-        startTimestamp: lastTime,
-        currTimestamp: -1,
-        background: null
+        activeKfIdx: -1,
+        startTimestamp: lastTime + 1,
+        currTimestamp: lastTime + 1,
+        keyframes: [],
       })
       updatedState = {
         ...state,
         scenes: updatedScenes,
         numScenes: updatedScenes.length,
-        activeSceneIdx: -1
+        activeSceneIdx: lastNumScenes,
       }
       break
 
@@ -57,9 +58,19 @@ export const animationReducer = (state, action) => {
     case 'ADD_KEYFRAME':
       updatedScenes = [...state.scenes]
 
-      let timestamp = updatedScenes[state.activeSceneIdx].currTimestamp === -1 
-        ? 0 
+      // let timestamp = updatedScenes[state.activeSceneIdx].currTimestamp === -1 
+      //   ? 0 
+      //   : updatedScenes[state.activeSceneIdx].currTimestamp + state.settings.frameInc
+
+      // let timestamp = updatedScenes[state.activeSceneIdx].startTimestamp === updatedScenes[state.activeSceneIdx].currTimestamp
+      //   ? updatedScenes[state.activeSceneIdx].startTimestamp
+      //   : updatedScenes[state.activeSceneIdx].currTimestamp // + state.settings.frameInc
+
+      let timestamp = updatedScenes[state.activeSceneIdx].numKeyframes === 0
+        ? updatedScenes[state.activeSceneIdx].startTimestamp
         : updatedScenes[state.activeSceneIdx].currTimestamp + state.settings.frameInc
+
+      console.log(`Adding keyframe at timestamp: ${timestamp}`)
 
       updatedScenes[state.activeSceneIdx].keyframes.push({
         id: action.payload,
@@ -69,7 +80,7 @@ export const animationReducer = (state, action) => {
       })
 
       updatedScenes[state.activeSceneIdx].numKeyframes++
-      updatedScenes[state.activeSceneIdx].currTimestamp = timestamp
+      updatedScenes[state.activeSceneIdx].currTimestamp = timestamp // + state.settings.frameInc
 
       updatedState = {
         ...state,
